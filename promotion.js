@@ -14,9 +14,9 @@ document.querySelectorAll('.zoom').forEach(a=>a.addEventListener('click',e=>{e.p
 $('#close').addEventListener('click',()=>viewer.close());
 viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close();});
 
-// Reveal headings once, without moving body copy or learning screenshots.
+// Repeat while visible and restart on re-entry; keep body copy still.
 if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
  document.documentElement.classList.add('motion-ready');
- const reveal=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('is-visible');reveal.unobserve(entry.target);}}},{threshold:.20});
+ const reveal=new IntersectionObserver(entries=>{for(const entry of entries){entry.target.classList.toggle('is-visible',entry.isIntersecting&&entry.intersectionRatio>=.20);}},{threshold:[0,.20]});
  document.querySelectorAll('.panel').forEach(p=>reveal.observe(p));
 }
